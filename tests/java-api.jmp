@@ -1,0 +1,12 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+
+dyn names = new ArrayList();
+names.add("Ada");
+names.add("Lin");
+assert(names.size() == 2);
+
+dyn scores = new HashMap();
+scores.put("Ada", 42);
+assert(scores.get("Ada") == 42);
+assert(Math.max(2, 5) == 5);

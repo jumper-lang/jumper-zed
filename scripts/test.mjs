@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
@@ -24,7 +24,10 @@ function treeSitter(...args) {
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 }
-treeSitter('parse', '-q', fixture, ...process.argv.slice(2).map(p => resolve(p)));
+const examples = readdirSync('tests', { recursive: true })
+  .filter(name => /\.jm[apc]$/.test(name))
+  .map(name => resolve('tests', name));
+treeSitter('parse', '-q', ...examples, ...process.argv.slice(2).map(p => resolve(p)));
 for (const name of ['brackets', 'indents', 'overrides', 'highlights']) {
   const result = treeSitter('query', resolve('languages/jumper/' + name + '.scm'), fixture);
   if (name !== 'highlights') continue;

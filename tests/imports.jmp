@@ -1,0 +1,6 @@
+import "lib/geometry.jmp";
+
+Point corner = new Point(3, 4);
+int result = area(corner.x, corner.y);
+assert(result == 12);
+assert(corner.sum() == 7);

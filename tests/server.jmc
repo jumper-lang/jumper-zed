@@ -1,0 +1,10 @@
+boolean dev = true;
+int port = dev ? 8081 : 8080;
+String motd = "Listening on " + port;
+
+dyn server = {
+    host: "localhost",
+    port: port,
+    message: motd,
+    features: ["chat", "metrics"]
+};

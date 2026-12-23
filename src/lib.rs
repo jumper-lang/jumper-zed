@@ -2,8 +2,8 @@ use sha2::{Digest, Sha256};
 use std::{env, fs};
 use zed_extension_api::{self as zed, settings::LspSettings};
 
-const VERSION: &str = "0.11.0";
-const SHA256: &str = "fec89991055699f69c39112e4024e7f088dd023c8f8b8560511090b1d9a31c4d";
+const VERSION: &str = "0.12.2";
+const SHA256: &str = "452619f8e4e2ac20f928c785b0eae3a4fc74a9204b52baf35e2852fa3c41a8db";
 
 fn server_jar() -> zed::Result<String> {
     let file = format!("jmp-{VERSION}.jar");

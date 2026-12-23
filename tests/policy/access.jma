@@ -1,0 +1,2 @@
+Policy.allowClass("java.util.ArrayList").denyMethod("clear");
+Policy.denyClass("java.io.File");

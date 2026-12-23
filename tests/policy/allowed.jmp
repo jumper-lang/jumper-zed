@@ -1,0 +1,9 @@
+import java.util.ArrayList;
+// import java.io.File;
+
+dyn queue = new ArrayList();
+queue.add("job");
+assert(queue.size() == 1);
+
+// Uncomment to check the denied method.
+// queue.clear();

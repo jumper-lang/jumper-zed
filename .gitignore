@@ -6,7 +6,7 @@
 /.local/
 
 # Editor and OS metadata
-/.idea/
+.idea/
 /.vscode/
 /.zed/
 .DS_Store

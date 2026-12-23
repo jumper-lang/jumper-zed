@@ -1,0 +1,8 @@
+int multiply(int value, int factor) {
+    return value * factor;
+}
+
+int tickets = 3;
+int total = multiply(tickets, 7);
+assert(total == 21);
+assert(multiply(tickets, 2) == 6);
