@@ -1,0 +1,8 @@
+// Jumper
+class Example {
+    static dyn test(int size) {
+        /* table */
+        return { key: "a\n", value: [0xFF_FFL, 1_000, 1.2e-3D, true, null] };
+    }
+}
+Example.test(2);
