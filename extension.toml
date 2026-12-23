@@ -1,16 +1,15 @@
 id = "jumper"
 name = "Jumper"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Padej_"]
-description = "Jumper syntax highlighting, file icons and language server for .jmp, .jmc and .jma"
+description = "Jumper syntax highlighting and language server for .jmp, .jmc and .jma"
 repository = "https://github.com/jumper-lang/jumper-zed"
 languages = ["languages/jumper"]
-icon_themes = ["icon_themes/jumper.json"]
 
 [grammars.jumper]
-repository = "@GRAMMAR_URL@"
-rev = "@GRAMMAR_REV@"
+repository = "https://github.com/jumper-lang/tree-sitter-jumper"
+rev = "cc3a3e95f4025c67279333aeab1161a8098e8de3"
 
 [language_servers.jumper]
 name = "Jumper"

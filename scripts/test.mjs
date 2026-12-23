@@ -6,9 +6,21 @@ import { resolve } from 'node:path';
 
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const fixture = resolve('tests/sample.jmp');
+const manifest = readFileSync('extension.toml', 'utf8');
+const [, url, rev] = manifest.match(/\[grammars\.jumper\]\s+repository = "([^"]+)"\s+rev = "([a-f0-9]{40})"/);
+const grammar = resolve('grammars/jumper');
+function git(...args) {
+  return execFileSync('git', args, { encoding: 'utf8', windowsHide: true }).trim();
+}
+if (!existsSync(grammar)) {
+  git('clone', '--quiet', '--no-checkout', url, grammar);
+  git('-C', grammar, 'checkout', '--quiet', '--detach', rev);
+}
+assert.equal(git('-C', grammar, 'rev-parse', 'HEAD'), rev, 'Rebuild the dev extension to update its grammar');
+
 function treeSitter(...args) {
   return execFileSync('tree-sitter', args, {
-    cwd: '.local/tree-sitter-jumper', windowsHide: true, encoding: 'utf8',
+    cwd: grammar, windowsHide: true, encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
   });
 }
@@ -25,16 +37,4 @@ for (const name of ['brackets', 'indents', 'overrides', 'highlights']) {
       line.includes('text: `' + text + '`')), capture + ': ' + text);
   }
 }
-const { themes } = JSON.parse(readFileSync('icon_themes/jumper.json', 'utf8'));
-assert.equal(themes.length, 2);
-for (const theme of themes) {
-  for (const icon of Object.values(theme.file_icons)) assert(existsSync(icon.path), icon.path);
-  for (const ext of ['jmp', 'jmc', 'jma']) {
-    const path = theme.file_icons[theme.file_suffixes[ext]].path;
-    const dark = theme.appearance === 'dark';
-    const prefix = theme.directory_icons ? 'intellij/' : 'vscode/';
-    const suffix = theme.directory_icons && dark ? '_dark' : '';
-    assert.equal(path, './icons/' + prefix + ext + suffix + '.svg');
-  }
-}
-console.log('Parser, highlights, queries and icon paths OK');
+console.log('Parser, highlights and queries OK');

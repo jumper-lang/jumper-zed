@@ -3,13 +3,7 @@
 /dist/
 /extension.wasm
 /grammars/
-/grammar/src/
-
-# Machine-specific output from scripts/prepare.mjs
 /.local/
-/extension.toml
-/icons/jetbrains-base/
-/icon_themes/jumper.json
 
 # Editor and OS metadata
 /.idea/
